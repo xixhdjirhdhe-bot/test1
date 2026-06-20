@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous Consulting Space</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bg-static-shapes">
+        <div class="shape circle-1"></div>
+        <div class="shape circle-2"></div>
+        <div class="shape square-1"></div>
+        <div class="shape triangle-1"></div>
+    </div>
+
+    <div class="container">
+        
+        <section id="home-page" class="view-section active">
+            <header class="header-box">
+                <h1>Anonymous Consulting Space</h1>
+            </header>
+
+            <div class="main-content">
+                <aside class="sidebar">
+                    <button class="nav-btn" onclick="switchView('role-page')">หน้าถัดไป</button>
+                    <button class="nav-btn" onclick="switchView('settings-page')">เข้าหน้าตั้งค่า</button>
+                    <button class="nav-btn" onclick="triggerAlert('credits')">เครดิต</button>
+                </aside>
+
+                <main class="welcome-box floating-box">
+                    <h2>ยินดีต้อนรับ</h2>
+                    <p>สำหรับท่านที่มีปัญหาความในใจ ที่อยากจะปรึกษาหรือระบาย ทางเรายินดีรับฟัง</p>
+                </main>
+            </div>
+        </section>
+
+        <section id="role-page" class="view-section">
+            <div class="top-navigation">
+                <button class="back-home-btn" onclick="cancelMatching()">⬅ กลับหน้าหลัก</button>
+            </div>
+
+            <header class="header-box floating-box">
+                <p id="role-instruction">ยินดีต้อนรับทุกท่าน เข้าสู่การปรึกษาแบบไม่เปิดเผยตัวตน คุณสามารถเลือกได้ว่าวันนี้จะทำอะไร</p>
+            </header>
+
+            <div id="role-selection" class="role-selection-grid">
+                <div class="role-card pulse-box" onclick="startMatching('คนต้องการคำปรึกษา')">
+                    <h3>คนต้องการคำปรึกษา</h3>
+                </div>
+                <div class="role-card pulse-box" onclick="startMatching('คนให้คำปรึกษา')">
+                    <h3>คนให้คำปรึกษา</h3>
+                </div>
+            </div>
+
+            <div id="breathing-companion" class="game-container">
+                <div class="queue-status-box">
+                    <div class="queue-info">
+                        <span class="queue-badge">กำลังจับคู่สาย</span>
+                        <p id="queue-timer">คาดว่าจะได้คุยภายใน: 45 วินาที</p>
+                    </div>
+                    <p id="breathing-tip">มาระบายความเครียดด้วยการกำหนดลมหายใจไปพร้อมกับน้องก้อนเมฆกันนะ</p>
+                </div>
+                
+                <div class="breathing-space">
+                    <div id="cloud-mascot-container" class="mascot-viewport inhale-exhale">
+                        </div>
+                    <h3 id="breathing-text">เตรียมพร้อม...</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="settings-page" class="view-section">
+            <div class="top-navigation">
+                <button class="back-home-btn" onclick="switchView('home-page')">⬅ กลับหน้าหลัก</button>
+            </div>
+
+            <div class="settings-layout">
+                <div class="settings-sidebar-card" onclick="toggleDarkMode()">
+                    <h3>เปลี่ยนธีม</h3>
+                    <p class="sub-text">เมื่อกดผิวด้านหลังจะเปลี่ยนเป็นโหมดมืด สำหรับคนไม่ชอบความสว่างๆ</p>
+                </div>
+
+                <div class="settings-main-box floating-box">
+                    <p>ว่ากันว่าจะทำเข้ามา ตอนนี้ยังไม่มีตั้งค่าอะไรให้กด แต่อนาคตไม่แน่ถะจ๊ะ 😊</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
